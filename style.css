@@ -1,0 +1,201 @@
+
+        /* Your provided CSS, adapted and merged with Tailwind for a consistent look */
+        body {
+            font-family: 'Inter', sans-serif; /* Using Inter as per guidelines */
+            background-color: rgb(231, 250, 215); /* Your background color */
+            color: darkslategray; /* Your text color */
+            font-weight: bold; /* Your font weight */
+            font-style: normal; /* Your font style */
+            padding: 1rem; /* Added padding for overall layout */
+        }
+
+        h1, h2 {
+            text-align: center;
+            font-style: oblique; /* Your font style */
+            color: darkslategray; /* Your color */
+            margin-bottom: 1.5rem; /* Spacing */
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 100%; /* Make it responsive */
+            max-width: 400px; /* Limit max width */
+            margin: 10px auto; /* Center it */
+            display: block; /* For centering */
+            border: 1px solid #d1d5db; /* Tailwind-like border */
+            border-radius: 0.5rem; /* Rounded corners */
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* Subtle shadow */
+            outline: none; /* Remove default outline */
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #4f46e5; /* Indigo focus ring */
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); /* Focus shadow */
+        }
+
+        .btn { /* Re-using your button styles with Tailwind additions */
+            padding: 10px 20px;
+            background-color: lightslategray; /* Your background color */
+            border-radius: 5px; /* Your border radius */
+            cursor: pointer;
+            border: none; /* Remove default button border */
+            color: white; /* Text color for buttons */
+            font-weight: 600; /* Semi-bold */
+            transition: background-color 0.2s ease-in-out;
+            display: inline-block; /* For proper spacing */
+            margin: 5px; /* Spacing between buttons */
+        }
+
+        .btn:hover {
+            background-color: darkgray; /* Your hover color */
+        }
+
+        .btn-primary {
+            background-color: #4f46e5; /* Indigo-600 */
+        }
+        .btn-primary:hover {
+            background-color: #4338ca; /* Indigo-700 */
+        }
+        .btn-secondary {
+            background-color: #e5e7eb; /* Gray-200 */
+            color: #374151; /* Gray-700 */
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db; /* Gray-300 */
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #4f46e5;
+            color: #4f46e5;
+        }
+        .btn-outline:hover {
+            background-color: #e0e7ff; /* Indigo-100 */
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #searchButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+        #details, #favorites, #compare, #results { /* Applying your card-like styles */
+            padding: 1.5rem; /* Increased padding */
+            margin: 20px auto; /* Center and add margin */
+            background-color: white; /* Your background color */
+            border-radius: 0.75rem; /* Increased border-radius for rounded-xl effect */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Added shadow */
+            max-width: 900px; /* Max width for content sections */
+        }
+
+        #results .gadget-card {
+            background-color: #f9fafb; /* Light background for individual cards */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            border: 1px solid #e5e7eb; /* Subtle border */
+        }
+
+        #results .gadget-card:hover {
+            background-color: #eff6ff; /* Light blue on hover */
+        }
+
+        #details img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            object-fit: contain; /* Ensure image fits without cropping */
+            max-height: 250px; /* Limit height for consistency */
+        }
+
+        #details .action-btns {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap; /* Allow buttons to wrap on small screens */
+            gap: 0.5rem; /* Spacing between buttons */
+        }
+
+        #favorites ul, #compare table {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        #favorites li {
+            background-color: #ecfdf5; /* Light green for favorites */
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #d1fae5;
+        }
+
+        #favorites li .remove-btn {
+            background-color: #fca5a5; /* Red for remove */
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.3rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #favorites li .remove-btn:hover {
+            background-color: #ef4444;
+        }
+
+        #compare table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        #compare th, #compare td {
+            border: 1px solid #e5e7eb;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        #compare th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+        }
+
+        /* Print-specific styles */
+        @media print {
+            body * {
+                visibility: hidden; /* Hide everything by default */
+            }
+            #details, #details * {
+                visibility: visible; /* Show only the detail section */
+            }
+            #details {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                box-shadow: none; /* Remove shadow for print */
+                background-color: #ffffff; /* Ensure white background for print */
+            }
+            /* Hide print button itself when printing */
+            .action-btns .btn:last-child { /* Assuming print button is last */
+                display: none;
+            }
+            /* Hide other buttons in detail section during print */
+            #details .action-btns button {
+                display: none;
+            }
+        }

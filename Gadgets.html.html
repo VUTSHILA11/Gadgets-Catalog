@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Gadget Catalog</title>
+    <!-- Tailwind CSS CDN for modern styling -->
+     <link rel="stylesheet" href="style.css" />
+    
+</head>
+<body>
+
+    <div class="container">
+        <h1>Gadget Catalog</h1>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 mb-6">
+            <input type="text" id="searchInput" placeholder="Search by name or type..." class="flex-grow">
+            <button onclick="searchGadgets()" id="searchButton" class="btn btn-primary">Search</button>
+        </div>
+
+        <h2>Search Results</h2>
+        <div id="results">
+            <p id="no-results-message" class="hidden text-gray-500 text-center">No gadgets found matching your search.</p>
+            <!-- Gadget cards will be dynamically inserted here -->
+        </div>
+
+        <h2>Gadget Details</h2>
+        <div id="details">
+            <p class="text-gray-500 text-center">Click on a gadget from the search results to view its details here.</p>
+            <!-- Detailed gadget info will be displayed here -->
+        </div>
+
+        <h2>My Favorites</h2>
+        <div id="favorites">
+            <ul id="favoritesList">
+                <li id="no-favorites-message-list" class="text-gray-500 text-center">No favorites added yet.</li>
+            </ul>
+        </div>
+
+        <h2>Compare Gadgets</h2>
+        <div id="compare">
+            <p class="text-gray-500 text-center mb-4">Select up to two gadgets from the search results to compare them.</p>
+            <div id="compareSelectionList" class="flex flex-wrap gap-2 mb-4 justify-center">
+                <!-- Selected gadgets for comparison will be listed here -->
+            </div>
+            <button id="compareButton" class="btn btn-primary w-full" disabled>Compare Selected</button>
+            <div id="comparisonTableContainer" class="hidden mt-6">
+                <h3>Comparison Table</h3>
+                <table id="comparisonTable">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th id="compareGadget1Header"></th>
+                            <th id="compareGadget2Header"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Comparison rows will be dynamically loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
